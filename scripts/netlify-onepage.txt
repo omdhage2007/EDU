@@ -1,0 +1,19 @@
+NETLIFY (after code is on GitHub)
+================================
+1. https://app.netlify.com -> Add new site -> Import an existing project -> GitHub -> authorize -> pick repo edulens-v2
+2. Build: npm run build   Publish: dist   (auto from netlify.toml)
+3. Site settings -> Environment variables -> Add:
+   - GEMINI_API_KEY = (Google AI Studio)
+   - ANTHROPIC_API_KEY = (optional, for Claude AI chat)
+4. Deploy site. Copy the URL (e.g. https://xyz.netlify.app)
+5. Firebase Console -> Authentication -> Settings -> Authorized domains -> Add your netlify.app domain
+6. Redeploy if you changed env vars
+
+GITHUB (you must do in browser + terminal once)
+=================================================
+1. Create EMPTY repo: https://github.com/new  (no README)
+2. In PowerShell:
+   cd path\to\edulens_v2
+   .\scripts\push-to-github.ps1 -GitHubUser YOUR_USERNAME -RepoName edulens-v2
+
+If push fails: GitHub -> Settings -> Developer settings -> Personal access tokens -> generate token (repo scope) -> use as password when git asks.

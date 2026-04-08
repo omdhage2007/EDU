@@ -12,16 +12,29 @@ Copy `.env.example` to `.env` and fill in your Firebase config (already embedded
 
 Set Firestore rules from `firestore.rules`. Enable Firebase Storage in your project.
 
-### 3. Deploy on Netlify
-Push to GitHub, connect to Netlify, then add this **environment variable** in Netlify's site settings:
+### 3. Push to GitHub (first time)
+1. Create an **empty** repository on [GitHub New](https://github.com/new) (no README).
+2. In PowerShell from this folder:
+   ```powershell
+   .\scripts\push-to-github.ps1 -GitHubUser YOUR_GITHUB_USERNAME -RepoName edulens-v2
+   ```
+   Sign in when prompted (use a [Personal Access Token](https://github.com/settings/tokens) as the password if asked).
+
+### 4. Deploy on Netlify
+1. [Netlify](https://app.netlify.com) → **Add new site** → **Import from Git** → choose your GitHub repo.
+2. Build settings are read from `netlify.toml` (`npm run build`, publish `dist`).
+3. **Site settings → Environment variables** — add:
 
 | Variable | Value |
 |---|---|
-| `ANTHROPIC_API_KEY` | Your key from console.anthropic.com |
+| `GEMINI_API_KEY` | From [Google AI Studio](https://aistudio.google.com/apikey) (used at build time for client AI) |
+| `ANTHROPIC_API_KEY` | Optional — from [Anthropic](https://console.anthropic.com) for Claude chat |
 
-Netlify auto-detects `netlify.toml` — build command is `npm run build`, publish dir is `dist`.
+4. **Redeploy** after adding variables. Add your Netlify URL under Firebase **Authentication → Authorized domains**.
 
-### 4. First Run
+See `scripts/netlify-onepage.txt` for a short checklist.
+
+### 5. First Run
 1. Log in as teacher (`teacher@edulens.com` / `teach123`)
 2. Click **"Seed Demo Data"** on the dashboard to populate 12 students + attendance + assignments
 3. Student login: `student@edulens.com` / `student123`
