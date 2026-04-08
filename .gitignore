@@ -1,0 +1,10 @@
+node_modules/
+# Accidental nested copy of the repo (keep root only)
+edulens_v2/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
